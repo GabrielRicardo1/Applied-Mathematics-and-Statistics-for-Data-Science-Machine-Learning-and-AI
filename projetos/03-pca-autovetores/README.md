@@ -1,0 +1,46 @@
+# PCA com autovalores e autovetores
+
+Projeto 3 do curso. O PCA implementado do zero (centralizar, matriz de covariância, autovalores e autovetores, projeção) e comparado com as três versões do material e com o scikit-learn. Depois, a mesma técnica aplicada na curva de juros prefixada do Tesouro Direto.
+
+## Parte 1: o dataset do curso
+
+O material apresenta o dataset como respostas fictícias de 40 alunos a um quiz de 49 perguntas. Os nomes das linhas contam outra história: são 20 linhagens celulares de câncer de pulmão, 10 de pequenas células (SCLC) e 10 de não pequenas células (NSCLC), cada uma medida duas vezes, com valores de 0 a 3 milhões.
+
+O que encontrei:
+
+- As três versões do curso, a minha e o SVD dão a mesma variância explicada. A versão 1 usa `np.linalg.eig`, que devolve números complexos para essa matriz; para matriz simétrica o certo é `eigh`.
+- Com 40 amostras e 49 variáveis, 10 autovalores são exatamente zero.
+- O "96% da variância em 10 componentes" do material vem de não padronizar: uma coluna sozinha tem 15% da variância total. Padronizando (o que o próprio material recomenda), 10 componentes ficam com 85%.
+- O 1º componente ordena as amostras pelo tipo de câncer: todas as SCLC de um lado, todas as NSCLC do outro, sem o PCA conhecer os rótulos.
+
+![Componentes e tipo de câncer](figuras/componentes-tipo-cancer.png)
+
+## Parte 2: a curva de juros
+
+Com o histórico público de taxas do Tesouro Direto, montei a curva prefixada em 7 prazos (1 a 9 anos) para 3.885 dias, de 2007 a 2026, e apliquei o PCA nas variações diárias.
+
+![Componentes da curva](figuras/curva-componentes.png)
+
+- **Nível** (91,5%): todos os prazos sobem ou descem juntos.
+- **Inclinação** (4,3%): curtos contra longos.
+- O 3º componente, que nos livros é a curvatura, aqui é a emenda entre os títulos sem cupom e os com cupom, perto de 4 e 5 anos. Um artefato da forma como montei a curva, e o notebook explica por quê.
+- O maior choque de nível da série foi em 26/10/2026, primeiro dia útil depois do segundo turno da eleição: de 160 a 290 pontos-base em um dia.
+
+## Arquivos
+
+| arquivo | conteúdo |
+|---|---|
+| [pca-com-autovetores.ipynb](pca-com-autovetores.ipynb) | o projeto passo a passo, na ordem das aulas, mais a curva de juros |
+| [pca.py](pca.py) | a classe `PCA`: fit, transform, inverse_transform e quantos componentes para uma fração da variância |
+| [curva_juros.py](curva_juros.py) | baixa o histórico do Tesouro Direto e monta a curva em prazos fixos |
+| [test_pca.py](test_pca.py) | testes (comparação com o sklearn, ortogonalidade, autovalores zero, reconstrução) |
+| `dados/linhagens_pulmao.csv` | o dataset do curso |
+| `dados/curva_prefixada.csv` | a curva já montada; `python curva_juros.py` refaz a partir da fonte |
+
+## Como rodar
+
+```
+pip install -r ../../requirements.txt
+python curva_juros.py     # opcional: baixa ~15 MB do Tesouro Transparente e refaz a curva
+python -m pytest
+```
