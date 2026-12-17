@@ -1,27 +1,44 @@
-# Applied Mathematics and Statistics for Data Science, Machine Learning and AI
+# Matemática e Estatística Aplicada para Data Science, Machine Learning e IA
 
-Exercises from the course of the same name, part of the Data Scientist training program at Data Science Academy. The course covers the math and statistics behind machine learning, always implemented in Python.
+Exercícios, anotações e projetos do curso de mesmo nome da Data Science Academy, parte da formação Cientista de Dados. Tudo em Python, com NumPy fazendo as contas que as bibliotecas de machine learning escondem.
 
-## What is in this repository
+Nos projetos, sigo o roteiro das aulas e depois vou além: confiro cada implementação contra o scikit-learn, testo o código e aplico a técnica em dados reais. Quando o material do curso tem um erro, ele fica documentado no notebook junto com a correção.
 
-| Folder | Topic | Exercises |
-|---|---|---|
-| [Exercises/125-Cap03](Exercises/125-Cap03) | Translating formulas into code: area, temperature, linear and quadratic equations, mean, factorial, Fibonacci, compound interest, currency conversion, prime check | 10 |
-| [Exercises/111-Cap04](Exercises/111-Cap04) | Functions and their graphs with NumPy and Matplotlib: linear, quadratic, sinusoidal, exponential and logarithmic; discriminant and logarithm applications | 9 |
+## Projetos
 
-More chapters will be added as I go through the course.
+O curso tem 10 projetos. Vou adicionando conforme avanço.
 
-## Course outline
+| # | Projeto | Matemática | O que saiu dele |
+|---|---|---|---|
+| 1 | [Recomendação de filmes](projetos/01-recomendacao-de-filmes) | vetores, norma, similaridade de cosseno | Um erro de índice no código original fazia 45% dos filmes receberem as recomendações de outro filme. Corrigido, e avaliado contra sorteio e distância euclidiana. |
+| 2 | [Rede neural do zero](projetos/02-rede-neural-do-zero) | produto de matrizes, regra da cadeia, gradiente descendente | Pesos iguais aos do scikit-learn. Aplicado a 1.000 pedidos de crédito: com a matriz de custo do banco, o limiar certo corta o custo em 30%. |
+| 3 | [PCA com autovetores](projetos/03-pca-autovetores) | covariância, autovalores e autovetores, SVD | O dataset do curso não é de alunos, são linhagens de câncer de pulmão, e o 1º componente separa os dois tipos. Na curva de juros do Tesouro, nível e inclinação explicam 96% da variação diária. |
 
-- Vectors, matrices and linear algebra
-- Functions, logarithms and calculus concepts for data science
-- Probability distributions
-- Statistical inference and hypothesis testing
-- Parametric and non-parametric methods
+![Curva de juros](projetos/03-pca-autovetores/figuras/curva-componentes.png)
 
-## Running
+## Exercícios
 
-```bash
-pip install numpy matplotlib
-python Exercises/111-Cap04/02_QuadraticFunctionGraph.py
+| capítulo | assunto |
+|---|---|
+| [cap03-formulas-em-codigo](exercicios/cap03-formulas-em-codigo) | fórmulas traduzidas para código: área, temperatura, equações, média, fatorial, Fibonacci, juros compostos |
+| [cap04-funcoes-e-graficos](exercicios/cap04-funcoes-e-graficos) | funções linear, quadrática, senoidal, exponencial e logarítmica com gráficos |
+| [cap08-distancia-entre-vetores](exercicios/cap08-distancia-entre-vetores) | distância euclidiana, validação, N dimensões, distância de cada linha de uma matriz |
+| [cap10-operacoes-com-matrizes](exercicios/cap10-operacoes-com-matrizes) | soma, produto, transposta, traço e determinante por Laplace, com e sem NumPy |
+| [cap10-determinante-e-inversa](exercicios/cap10-determinante-e-inversa) | determinante, inversa 2x2 à mão, matriz singular, número de condição |
+
+## Anotações
+
+| notebook | assunto |
+|---|---|
+| [algebra-linear-com-numpy](anotacoes/algebra-linear-com-numpy.ipynb) | Lab 5: tensores, shapes, produto de matrizes, normas, determinante, inversa, sistemas lineares, autovalores e PCA |
+| [calculo-e-derivadas](anotacoes/calculo-e-derivadas.ipynb) | Lab 6: limites, derivadas, regra da cadeia, gradiente de um neurônio e gradiente descendente |
+
+## Como rodar
+
+```
+python -m venv .venv
+.venv\Scripts\activate           # Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest projetos        # testes dos projetos
+jupyter lab
 ```

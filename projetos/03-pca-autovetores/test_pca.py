@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA as PCA_sklearn
@@ -5,7 +7,7 @@ from sklearn.preprocessing import StandardScaler
 
 from pca import PCA
 
-dados = pd.read_csv('dados/linhagens_pulmao.csv', index_col=0).to_numpy(dtype=float)
+dados = pd.read_csv(Path(__file__).parent / 'dados' / 'linhagens_pulmao.csv', index_col=0).to_numpy(dtype=float)
 
 
 def test_variancia_explicada_igual_ao_sklearn():
