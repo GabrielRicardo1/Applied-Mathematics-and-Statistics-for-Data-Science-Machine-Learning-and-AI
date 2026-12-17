@@ -11,7 +11,7 @@ O que encontrei:
 - As três versões do curso, a minha e o SVD dão a mesma variância explicada. A versão 1 usa `np.linalg.eig`, que devolve números complexos para essa matriz; para matriz simétrica o certo é `eigh`.
 - Com 40 amostras e 49 variáveis, 10 autovalores são exatamente zero.
 - O "96% da variância em 10 componentes" do material vem de não padronizar: uma coluna sozinha tem 15% da variância total. Padronizando (o que o próprio material recomenda), 10 componentes ficam com 85%.
-- O 1º componente ordena as amostras pelo tipo de câncer: todas as SCLC de um lado, todas as NSCLC do outro, sem o PCA conhecer os rótulos.
+- O 1º componente ordena as amostras pelo tipo de câncer: existe um ponto de corte que deixa todas as SCLC de um lado e todas as NSCLC do outro, sem o PCA conhecer os rótulos.
 
 ![Componentes e tipo de câncer](figuras/componentes-tipo-cancer.png)
 

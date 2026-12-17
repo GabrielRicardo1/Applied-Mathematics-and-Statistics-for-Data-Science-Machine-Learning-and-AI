@@ -13,8 +13,9 @@ def modelo():
 
 
 def test_cosseno_igual_ao_sklearn():
-    X = sparse.csr_matrix(np.random.default_rng(0).integers(0, 3, (50, 20)).astype(float))
-    X[3] = 0   # linha nula não pode virar divisão por zero
+    A = np.random.default_rng(0).integers(0, 3, (50, 20)).astype(float)
+    A[3] = 0   # linha nula não pode virar divisão por zero
+    X = sparse.csr_matrix(A)
     Xu = rec.normalizar_linhas(X)
     assert np.allclose((Xu @ Xu.T).toarray(), cosine_similarity(X))
 
